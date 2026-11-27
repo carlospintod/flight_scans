@@ -59,6 +59,35 @@ def test_applies_yaml_and_pauses_only_matching_one_way(tmp_path):
         assert _status(conn, "ow2") == "active"   # other destination
 
 
+def test_switch_owner_search(tmp_path):
+    """NBO -> Lima (2026-11-27): the route becomes the active owner search
+    and the old one is paused in the same apply."""
+    routes_dir, _new, _ow, _other = _setup(tmp_path)
+    with connect(tmp_path / "t.db") as conn:
+        ensure_schema(conn)
+        _search(conn, "old")
+        paused = apply(conn, "t", routes_dir, pause_one_way_to=None,
+                       dry_run=False, activate_owner=True,
+                       pause_search=["old"])
+        assert paused == ["old"]
+        assert _status(conn, "old") == "paused"
+        row = conn.execute("SELECT status, priority FROM searches "
+                           "WHERE search_id = 't'").fetchone()
+        assert tuple(row) == ("active", "owner")
+
+
+def test_pause_refuses_to_leave_no_active_search(tmp_path):
+    import pytest
+    routes_dir, _new, _ow, _other = _setup(tmp_path)
+    with connect(tmp_path / "t.db") as conn:
+        ensure_schema(conn)
+        _search(conn, "old")
+        with pytest.raises(SystemExit):
+            apply(conn, "t", routes_dir, pause_one_way_to=None,
+                  dry_run=False, pause_search=["old"])
+        assert _status(conn, "old") == "active"
+
+
 def test_dry_run_writes_nothing(tmp_path):
     routes_dir, _new, one_way, _other = _setup(tmp_path)
     with connect(tmp_path / "t.db") as conn:

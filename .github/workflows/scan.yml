@@ -43,7 +43,7 @@ on:
         required: false
       route:
         description: "Route id (legacy mode only)"
-        default: "spain-nairobi"
+        default: "spain-lima"
         required: false
 
 concurrency:
@@ -103,7 +103,7 @@ jobs:
         run: |
           if [ "${{ inputs.mode || 'batch' }}" = "legacy" ]; then
             python run_scan.py \
-              --route "${{ inputs.route || 'spain-nairobi' }}" \
+              --route "${{ inputs.route || 'spain-lima' }}" \
               --sources "${{ inputs.sources || 'googleflights,serpapi,aviasales' }}" \
               --cap "${{ inputs.cap || '25' }}" \
               --trigger "${{ github.event_name }}" \

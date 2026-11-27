@@ -453,11 +453,11 @@ def test_bootstrap_owner_idempotent(conn):
     searches = conn.execute("SELECT * FROM searches").fetchall()
     assert len(users) == 1 and users[0]["role"] == "owner"
     assert len(searches) == 1
-    assert searches[0]["search_id"] == "spain-nairobi"
+    assert searches[0]["search_id"] == "spain-lima"
     assert searches[0]["priority"] == "owner"
     assert searches[0]["is_public"] == 1
     # Bootstrap never resurrects a paused/edited search's fields.
-    conn.execute("UPDATE searches SET status='paused' WHERE search_id='spain-nairobi'")
+    conn.execute("UPDATE searches SET status='paused' WHERE search_id='spain-lima'")
     bootstrap_owner(conn)
     assert conn.execute("SELECT status FROM searches").fetchone()[0] == "paused"
 

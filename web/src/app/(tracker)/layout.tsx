@@ -20,7 +20,7 @@ const plexSans = IBM_Plex_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "flight_scans — MAD/BCN → NBO price radar",
+  title: "flight_scans — MAD/BCN → LIM price radar",
   description:
     "Flexible-date flight price tracker: departure and return both float " +
     "inside a window, bound by min/max stay. Live data scanned by GitHub " +

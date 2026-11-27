@@ -152,7 +152,7 @@ def test_a_quiet_week_still_sends_and_says_so(conn):
         "Window: departures 27 Dec – 9 Mar (as of the last scan).",
     ]
     assert ws.build(conn, None, NOW).body.splitlines()[2] == (
-        "Nairobi: no active owner search.")
+        "Tracker: no active owner search.")
 
 
 def test_dry_run_sends_nothing_and_writes_nothing(conn, tmp_path, monkeypatch):
@@ -168,7 +168,7 @@ def test_dry_run_sends_nothing_and_writes_nothing(conn, tmp_path, monkeypatch):
                               not_before=date(2026, 12, 27)))})
     save_route_config(conn, rolling)
     from lib.db import bootstrap_owner
-    bootstrap_owner(conn)
+    bootstrap_owner(conn, route_id="spain-nairobi")
     _explore(conn, WEEK + timedelta(hours=4))
     _run(conn, datetime(2026, 11, 18, 13, tzinfo=timezone.utc), "ok")
     # Keep a developer's real Turso out (see test_watchdog).

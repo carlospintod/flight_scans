@@ -21,7 +21,8 @@ import { db } from "@/lib/db";
 // Operators always see live state — never a cached render.
 export const dynamic = "force-dynamic";
 
-const ROUTE_ID = "spain-nairobi";
+// The owner search. spain-nairobi was paused 2026-11-27 for this one.
+const ROUTE_ID = "spain-lima";
 
 const CONFIDENCE_TONE: Record<string, string> = {
   high: "text-good",
@@ -55,13 +56,13 @@ function Group({
 
 const NAV = [
   { href: "#vuelazo", label: "VUELAZO" },
-  { href: "#tracker", label: "NAIROBI TRACKER" },
+  { href: "#tracker", label: "LIMA TRACKER" },
   { href: "#admin", label: "ADMIN" },
 ];
 
 /** Operator console. Top: four tiles that answer "do I need to act?".
  *  Below, everything grouped by the project it belongs to — Vuelazo
- *  (deals + its paid services), the Nairobi tracker (its one search),
+ *  (deals + its paid services), the Lima tracker (its one search),
  *  and admin (people + keys) — instead of ten equal-weight panels. */
 export default async function OpsPage() {
   // Owner-only: the proxy admits any valid session (stateless); the
@@ -141,8 +142,8 @@ export default async function OpsPage() {
 
       <Group
         id="tracker"
-        title={`Nairobi tracker · ${ROUTE_ID}`}
-        hint="The MAD/BCN → NBO search: run it, change its window, and check the sources it uses."
+        title={`Lima tracker · ${ROUTE_ID}`}
+        hint="The MAD/BCN → LIM search (depart 5–15 Apr 2027, stay 7–14 days): run it, change its window, and check the sources it uses. The Nairobi search is paused."
       >
         <section>
           <SectionHeading as="h3">Run a scan</SectionHeading>

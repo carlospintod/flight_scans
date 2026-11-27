@@ -41,8 +41,22 @@ from .alerts import WINDOW_BEST_SOURCES, _trip_in_window
 from .serpapi_io import CALENDAR_SOURCE_ID
 
 BASELINE_MIN_OBS = 4
-STAY_BUCKETS = (("~1 month", 30, 44), ("~2 months", 45, 74),
+STAY_BUCKETS = (("~1 week", 1, 10), ("~2 weeks", 11, 21),
+                ("~1 month", 30, 44), ("~2 months", 45, 74),
                 ("~3 months", 75, 90))
+# The owner search's destination, as the push names it.
+CITY = {"NBO": "Nairobi", "LIM": "Lima"}
+
+
+def _stay_buckets(route):
+    """The buckets that overlap this route's stay range (Lima 7-14 d gets
+    the week buckets, Nairobi 30-90 d the month ones)."""
+    lo, hi = route.stay.min_days, route.stay.max_days
+    return tuple(b for b in STAY_BUCKETS if b[1] <= hi and b[2] >= lo)
+
+
+def _city(route) -> str:
+    return "/".join(CITY.get(d, d) for d in route.destinations)
 # Google-family sources for "cheapest by stay": the verified ones plus the
 # SerpApi calendar cells (Google prices, not yet re-checked).
 CHEAPEST_SOURCES = tuple(sorted(WINDOW_BEST_SOURCES | {CALENDAR_SOURCE_ID}))
@@ -123,7 +137,7 @@ def nairobi_line(conn, route, start: datetime, end: datetime) -> str:
         "SELECT origin, stay_days FROM calendar_sweeps WHERE route_id = ? "
         "AND status = 'ok' AND swept_at >= ? AND swept_at < ?",
         (route.name, _iso(start), _iso(end))).fetchall()}
-    return (f"Nairobi: {ok} of {len(runs)} scans ok; calendar sweep "
+    return (f"{_city(route)}: {ok} of {len(runs)} scans ok; calendar sweep "
             f"{len(planned & swept)} of {len(planned)} strips.")
 
 
@@ -159,7 +173,7 @@ def best_verified_line(conn, route, start: datetime, end: datetime) -> str:
 def cheapest_by_stay_line(conn, route, start: datetime, end: datetime) -> str:
     rows = _in_window_rows(conn, route, CHEAPEST_SOURCES, start, end)
     parts = []
-    for label, lo, hi in STAY_BUCKETS:
+    for label, lo, hi in _stay_buckets(route):
         bucket = [r for r in rows if lo <= (r["stay_days"] or 0) <= hi]
         if bucket:
             b = min(bucket, key=lambda r: (r["price"], r["stay_days"]))
@@ -183,7 +197,7 @@ def build(conn, route, now: datetime) -> WeeklyStatus:
     start, end = week_bounds(now)
     lines = [collector_line(conn, start, end), baselines_line(conn, end)]
     if route is None:
-        lines.append("Nairobi: no active owner search.")
+        lines.append("Tracker: no active owner search.")
     else:
         lines += [nairobi_line(conn, route, start, end),
                   best_verified_line(conn, route, start, end),

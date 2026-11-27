@@ -70,7 +70,7 @@ cp .env.example .env                 # add: RAPIDAPI_KEY, TRAVELPAYOUTS_TOKEN,
                                      # SQLite is the fallback)
 
 python run_batch.py --trigger local  # all active searches, quota-enforced
-python run_scan.py --route spain-nairobi   # legacy single-route path
+python run_scan.py --route spain-lima      # legacy single-route path
 
 cd web && npm install && npm run dev # the web app on localhost:3000
 ```

@@ -45,7 +45,7 @@ def _now_iso() -> str:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--route", default="spain-nairobi")
+    ap.add_argument("--route", default="spain-lima")
     ap.add_argument("--sources",
                     default="googleflights,serpapi,aviasales,kiwi")
     ap.add_argument("--cap", type=int, default=25,

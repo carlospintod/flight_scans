@@ -4,7 +4,7 @@ import { routeConfigSchema } from "@/lib/config-schema";
 import { db } from "@/lib/db";
 import { requireUser } from "@/lib/users";
 
-const ROUTE_ID = "spain-nairobi";
+const ROUTE_ID = "spain-lima";
 
 export async function GET() {
   const rs = await db().execute({

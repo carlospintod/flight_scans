@@ -18,7 +18,7 @@ import type {
  * an existing helper.
  */
 
-const DEFAULT_ROUTE = "spain-nairobi";
+const DEFAULT_ROUTE = "spain-lima";
 
 /** The "cheapest" views (hero, table, heatmap) only trust observations
  *  this fresh — a month-old price you can't book is not the cheapest

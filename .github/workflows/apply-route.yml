@@ -11,11 +11,19 @@ on:
     inputs:
       route:
         description: "Route id (routes/<id>.yaml)"
-        default: "spain-nairobi"
+        default: "spain-lima"
         required: true
+      activate_owner:
+        description: "Make this route the active owner search"
+        type: boolean
+        default: false
+      pause_search:
+        description: "Pause this search id (blank = none)"
+        default: ""
+        required: false
       pause_one_way_to:
         description: "Pause active one-way searches to this airport (blank = none)"
-        default: "NBO"
+        default: ""
         required: false
       dry_run:
         description: "Only print what would change"
@@ -47,9 +55,13 @@ jobs:
           TURSO_AUTH_TOKEN: ${{ secrets.TURSO_AUTH_TOKEN }}
           ROUTE: ${{ inputs.route }}
           PAUSE_TO: ${{ inputs.pause_one_way_to }}
+          PAUSE_SEARCH: ${{ inputs.pause_search }}
+          ACTIVATE: ${{ inputs.activate_owner }}
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
           args=(--route "$ROUTE")
+          [ "$ACTIVATE" = "true" ] && args+=(--activate-owner)
+          [ -n "$PAUSE_SEARCH" ] && args+=(--pause-search "$PAUSE_SEARCH")
           [ -n "$PAUSE_TO" ] && args+=(--pause-one-way-to "$PAUSE_TO")
           [ "$DRY_RUN" = "true" ] && args+=(--dry-run)
           python scripts/apply_route.py "${args[@]}"

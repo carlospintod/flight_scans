@@ -726,11 +726,14 @@ def insert_scan_run(
 
 
 def bootstrap_owner(conn: sqlite3.Connection, *,
-                    route_id: str = "spain-nairobi") -> None:
+                    route_id: str = "spain-lima") -> None:
     """Idempotent C1 bootstrap: the owner user (id=1) and the grandfathered
     mission search MUST exist before the batch runner enumerates, in the
     SAME deploy — otherwise the first batch cron scans nothing and exits 0
     (silent mission stop, red-team C1). INSERT OR IGNORE only.
+
+    The mission search is spain-lima since 2026-11-27 (spain-nairobi was
+    paused that day; INSERT OR IGNORE never re-activates a paused row).
     """
     now = _now_iso()
     conn.execute(

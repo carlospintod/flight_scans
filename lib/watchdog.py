@@ -10,7 +10,7 @@ which of them has gone quiet. No metered calls, no provider calls.
 Checks (each one named, so state and pushes are per check):
 
   vuelazo_collector  no Explore observation stored in the last 48 h
-  nbo_scan           no successful Nairobi scan in the last 4 days
+  nbo_scan           no successful tracker scan in the last 4 days
   nbo_calendar       a calendar strip whose last two sweeps both errored
   pool:<source>      a SerpApi pool runs out before its renewal date at
                      the last 7 days' burn rate
@@ -41,7 +41,7 @@ BURN_WINDOW_DAYS = 28
 REPEAT_DAYS = 3
 POOLS = ("serpapi", "serpapi_vz")
 # The pool a project depends on, for the push wording.
-POOL_OWNER = {"serpapi": "Nairobi tracker", "serpapi_vz": "Vuelazo collector"}
+POOL_OWNER = {"serpapi": "Lima tracker", "serpapi_vz": "Vuelazo collector"}
 
 STATE_SCHEMA = """
 CREATE TABLE IF NOT EXISTS watchdog_state (
@@ -120,11 +120,11 @@ def check_scan(conn, now: datetime) -> Finding:
             if last_any else " No scan run is recorded at all.")
     if last_ok is None:
         return Finding("nbo_scan", True,
-                       "Nairobi: ningún escaneo correcto registrado",
+                       "Tracker: ningún escaneo correcto registrado",
                        "No successful scan is recorded." + tail)
     if now - last_ok > timedelta(days=SCAN_STALE_DAYS):
         return Finding("nbo_scan", True,
-                       "Nairobi: sin escaneo correcto desde hace "
+                       "Tracker: sin escaneo correcto desde hace "
                        + _age(now, last_ok),
                        f"Last successful scan {_iso(last_ok)} "
                        f"({_age(now, last_ok)} ago; limit {SCAN_STALE_DAYS} "
@@ -155,7 +155,7 @@ def check_calendar(conn, now: datetime) -> Finding:
         names = ", ".join(f"{o}→{d} {stay}d" for _, o, d, stay in failing[:6])
         more = f" (+{len(failing) - 6} more)" if len(failing) > 6 else ""
         return Finding("nbo_calendar", True,
-                       f"Nairobi: {len(failing)} tira(s) de calendario "
+                       f"Tracker: {len(failing)} tira(s) de calendario "
                        f"fallan dos veces seguidas",
                        f"Last two sweeps errored for {len(failing)} of "
                        f"{len(last_two)} strips: {names}{more}.")
