@@ -143,6 +143,9 @@ scans is unchanged (`_serpapi_sweep_allowance`).
 
 ### Budget (SerpApi, monthly pools of 250, 25 margin → 225 usable)
 
+> **Superseded 2026-11-27:** Nairobi is paused and Lima is the owner
+> search. The current table is in `lima-switch-2026-11-27.md`.
+
 | Pool | Use | Calls/month | Notes |
 |---|---|---|---|
 | `serpapi` | regular Nairobi scans (Mon/Wed/Sat) | 78–91 | ~6 per scan; no OTA reserve on round trips since F6 |

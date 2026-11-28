@@ -521,9 +521,9 @@ def _entries_to_rows(
 # now ROLLS one week at a time, and a call costs one credit whatever its
 # range, so every step makes each strip's new tail due anyway: a 7-day
 # refresh buys the whole window weekly at the price the step already
-# forces. 20 strips x ~4.3 weeks = ~87 calls/month + ~91 for regular
-# scans = ~178 of the free 250 minus its 25 margin (budget table in
-# docs/notes/passive-vuelazo-reliable-nbo-2026-11-14.md).
+# forces. Lima (owner since 2026-11-27): 16 strips x ~4.3 weeks = ~69
+# calls/month + 65-91 for regular scans = ~134-160 of the free 250 minus
+# its 25 margin (budget table in docs/notes/lima-switch-2026-11-27.md).
 SERPAPI_SWEEP_REFRESH_DAYS = 7
 
 # Departure days per call. Probed 2026-11-14: a MAD->NBO call with a
