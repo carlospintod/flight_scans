@@ -34,16 +34,6 @@ function freshCutoff(): string {
     .replace(/\.\d{3}Z$/, "Z");
 }
 
-/** Display ceiling for the "cheapest" views (table, curve, carrier mix).
- *  Fares above this are irrelevant to the sub-€500 mission and bury the
- *  signal, so those views hide them. The heatmap is the exception: it
- *  draws every priced pair (hiding them made the grid look empty) and
- *  clamps its COLOUR scale at this ceiling instead, painting pricier
- *  cells one neutral colour. History and the per-itinerary drill-down
- *  keep every price. Trusted integer constant — inlined into SQL (no
- *  user input). */
-export const MAX_DISPLAY_PRICE = 600;
-
 /** Sources whose rows are LEADS, not fares (lib/followup.LEAD_SOURCES):
  *  the cached Aviasales quotes and the SerpApi calendar-sweep cells.
  *  Trusted constant, inlined into SQL. */
@@ -133,7 +123,6 @@ export async function getOneWayCurve(
       WHERE cs.route_id = ? AND cs.return_date = ''
         AND cs.departure_date >= ? AND cs.departure_date <= ?
         AND cs.snapshot_at >= ?
-        AND cs.price <= ${MAX_DISPLAY_PRICE}
       GROUP BY cs.departure_date
       ORDER BY cs.departure_date ASC`,
     args: [w.routeId, freshCutoff(), w.routeId, w.earliestDeparture,
@@ -226,7 +215,6 @@ export async function getTopAlternatives(
         AND cs.departure_date >= ?
         AND cs.return_date <= ?
         AND cs.snapshot_at >= ?
-        AND cs.price <= ${MAX_DISPLAY_PRICE}
       ORDER BY cs.price ASC
       LIMIT ?`,
     args: [
@@ -323,8 +311,7 @@ export async function getAlertCount(
 /** Mirrors ui/_common.latest_grid_for_heatmap: cheapest most-recent price
  *  per (departure_date, stay_days) for one origin, window-clamped. Like
  *  the Python original it has NO price ceiling — the grid shows every
- *  priced pair (it doubles as the coverage count) and the Heatmap
- *  component clamps the colour scale at MAX_DISPLAY_PRICE. */
+ *  priced pair (it doubles as the coverage count). */
 export async function getHeatmapGrid(
   w: RouteWindow,
   origin: string,
@@ -378,8 +365,7 @@ export async function getCarrierMix(w: RouteWindow): Promise<CarrierCount[]> {
               AND cs.stay_days BETWEEN ? AND ?
               AND cs.departure_date >= ?
               AND cs.return_date <= ?
-              AND cs.price <= ${MAX_DISPLAY_PRICE}
-        )
+              )
       GROUP BY pq.carriers
       ORDER BY n DESC
       LIMIT 12`,

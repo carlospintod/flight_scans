@@ -12,24 +12,14 @@ import type { Itinerary, RouteWindow } from "@/lib/types";
 export function PriceHero({
   best,
   window: w,
-  pricedCount,
-  ceiling,
 }: {
   best: Itinerary | null;
   window: RouteWindow;
-  /** Date pairs priced in the window at ANY price (the grid's count). */
-  pricedCount: number;
-  /** The cheapest views' display ceiling (MAX_DISPLAY_PRICE). */
-  ceiling: number;
 }) {
   if (!best) {
-    // "Nothing collected" would contradict a grid full of grey cells:
-    // say whether prices exist but are all above the ceiling.
     return (
       <div className="rounded-card border border-border bg-bg2 p-6 font-mono text-sm text-text-mid">
-        {pricedCount > 0
-          ? `No fare at or under ${ceiling} ${w.currency} yet. The grid below shows every price found so far.`
-          : "No prices collected inside the current window yet. The next scan fills this in."}
+        No prices collected inside the current window yet. The next scan fills this in.
       </div>
     );
   }

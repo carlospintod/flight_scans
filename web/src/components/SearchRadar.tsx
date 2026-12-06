@@ -9,7 +9,6 @@ import { StaleBadge } from "@/components/StaleBadge";
 import { fmtDate } from "@/lib/format";
 import {
   FRESH_WINDOW_DAYS,
-  MAX_DISPLAY_PRICE,
   getCarrierMix,
   getHeatmapGrid,
   getLatestScanRun,
@@ -99,12 +98,7 @@ export async function SearchRadar({ w }: { w: RouteWindow }) {
           </div>
           <StaleBadge run={run} />
         </div>
-        <PriceHero
-          best={best}
-          window={w}
-          pricedCount={oneWay ? curve.length : priced}
-          ceiling={MAX_DISPLAY_PRICE}
-        />
+        <PriceHero best={best} window={w} />
       </section>
 
       {!oneWay && (
@@ -143,7 +137,6 @@ export async function SearchRadar({ w }: { w: RouteWindow }) {
                   cells={grids[i] ?? []}
                   currency={w.currency}
                   window={w}
-                  ceiling={MAX_DISPLAY_PRICE}
                 />
               </Card>
             ))}
